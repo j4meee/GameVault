@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Solar Drift",
+    "genre": "Adventure",
+    "rating": 4.9,
+    "color": "FFAC67"
+  },
+  {
+    "name": "Ronin Ash",
+    "genre": "Action",
+    "rating": 4.8,
+    "color": "FF665C"
+  },
+  {
+    "name": "Deep Signal",
+    "genre": "Sci-fi",
+    "rating": 4.6,
+    "color": "6BD3FF"
+  },
+  {
+    "name": "Frostline",
+    "genre": "Survival",
+    "rating": 4.7,
+    "color": "B7CCED"
+  },
+  {
+    "name": "Neon Apex",
+    "genre": "Racing",
+    "rating": 4.5,
+    "color": "EA8BFF"
+  },
+  {
+    "name": "Wildwood",
+    "genre": "Puzzle",
+    "rating": 4.8,
+    "color": "C1E695"
+  }
+]
