@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/game.dart';
 import '../widgets/game_cover.dart';
+import '../widgets/game_row.dart';
 
 class CompareScreen extends StatefulWidget {
   final List<Game> games;
@@ -23,14 +24,93 @@ class _CompareScreenState extends State<CompareScreen> {
   late Game left = widget.games.first;
   late Game right = widget.game == left ? widget.games[1] : widget.game;
 
-  Game nextGame(Game current, Game other) {
-    final games = widget.games;
-    int index = (games.indexOf(current) + 1) % games.length;
-    if (games[index] == other) index = (index + 1) % games.length;
-    return games[index];
+  Future<void> chooseGame(Game current) async {
+    final other = current == left ? right : left;
+    String query = '';
+    final choice = await showModalBottomSheet<Game>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheet) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheet).bottom),
+        child: FractionallySizedBox(
+          heightFactor: .9,
+          child: SafeArea(
+            child: StatefulBuilder(
+              builder: (context, refresh) {
+                final matches = widget.games
+                    .where(
+                      (game) =>
+                          game != other &&
+                          game.name.toLowerCase().contains(query),
+                    )
+                    .toList();
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Choose a game',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ),
+                          const CloseButton(),
+                        ],
+                      ),
+                      TextField(
+                        decoration: const InputDecoration(
+                          hintText: 'Search games',
+                          prefixIcon: Icon(Icons.search),
+                          filled: true,
+                        ),
+                        onChanged: (value) =>
+                            refresh(() => query = value.trim().toLowerCase()),
+                      ),
+                      Expanded(
+                        child: matches.isEmpty
+                            ? const Center(child: Text('No matching games'))
+                            : ListView.builder(
+                                key: ValueKey(query),
+                                itemCount: matches.length,
+                                itemBuilder: (_, index) {
+                                  final game = matches[index];
+                                  return GameRow(
+                                    game: game,
+                                    subtitle: game.genre,
+                                    trailing: game == current
+                                        ? const Icon(
+                                            Icons.check,
+                                            semanticLabel: 'Selected',
+                                          )
+                                        : const Icon(Icons.chevron_right),
+                                    onTap: () => Navigator.pop(sheet, game),
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!mounted || choice == null || choice == current) return;
+    setState(() {
+      if (current == left) {
+        left = choice;
+      } else {
+        right = choice;
+      }
+    });
   }
 
-  Widget column(Game game, VoidCallback change) {
+  Widget column(Game game) {
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +144,7 @@ class _CompareScreenState extends State<CompareScreen> {
               alignment: Alignment.centerLeft,
               foregroundColor: Theme.of(context).colorScheme.primary,
             ),
-            onPressed: change,
+            onPressed: () => chooseGame(game),
             child: const Text('Change'),
           ),
         ],
@@ -121,15 +201,9 @@ class _CompareScreenState extends State<CompareScreen> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    column(
-                      left,
-                      () => setState(() => left = nextGame(left, right)),
-                    ),
+                    column(left),
                     const SizedBox(width: 14),
-                    column(
-                      right,
-                      () => setState(() => right = nextGame(right, left)),
-                    ),
+                    column(right),
                   ],
                 ),
                 const SizedBox(height: 12),
