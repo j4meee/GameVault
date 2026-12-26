@@ -42,13 +42,17 @@ class _CompareScreenState extends State<CompareScreen> {
               children: [
                 AspectRatio(aspectRatio: 168 / 204, child: GameCover(game)),
                 const SizedBox(height: 12),
-                Text(
-                  game.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                SizedBox(
+                  height: MediaQuery.textScalerOf(context).scale(18) * 2.6,
+                  child: Text(
+                    game.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      height: 1.3,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],

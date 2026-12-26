@@ -43,12 +43,12 @@ class HomeScreen extends StatelessWidget {
       key: const PageStorageKey('home'),
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
-        SizedBox(
-          height: 246,
+        InkWell(
+          onTap: () => onOpen(featured),
           child: Stack(
-            fit: StackFit.expand,
+            alignment: Alignment.bottomCenter,
             children: [
-              GameCover(featured, showTitle: false),
+              Positioned.fill(child: GameCover(featured, showTitle: false)),
               Positioned(
                 top: 16,
                 left: 16,
@@ -87,14 +87,15 @@ class HomeScreen extends StatelessWidget {
                   icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
                 ),
               ),
-              Positioned(
-                bottom: 18,
-                left: 16,
-                right: 16,
+              Container(
+                constraints: const BoxConstraints(minHeight: 246),
+                padding: const EdgeInsets.fromLTRB(16, 76, 16, 18),
+                alignment: Alignment.bottomCenter,
                 child: Row(
                   children: [
                     Expanded(
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(

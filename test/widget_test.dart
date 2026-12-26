@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:game_vault/main.dart';
 import 'package:game_vault/services/game_store.dart';
+import 'package:game_vault/widgets/game_cover.dart';
 
 import 'package:game_vault/models/game.dart';
 
@@ -138,7 +139,8 @@ void main() {
     SharedPreferences.setMockInitialValues({'onboardingComplete': true});
     final store = GameStore(await SharedPreferences.getInstance());
 
-    expect(games.length, 6);
+    expect(games.length, 24);
+    expect(games.map((game) => game.genre).toSet().length, 18);
     await tester.pumpWidget(GameVault(store: store, games: games));
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pumpAndSettle();
@@ -272,9 +274,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Categories'));
     await tester.pumpAndSettle();
-    for (final game in games) {
-      expect(find.text(game.genre), findsOneWidget);
+    for (final genre in games.map((game) => game.genre).toSet()) {
+      await tester.scrollUntilVisible(find.text(genre), 80);
+      await tester.pumpAndSettle();
+      expect(find.text(genre).hitTestable(), findsOneWidget, reason: genre);
     }
+    await tester.tap(find.text('Rhythm'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hi-Fi RUSH'), findsOneWidget);
+    await tester.tap(find.text('Hi-Fi RUSH'));
+    await tester.pumpAndSettle();
+    expect(find.text('Game details'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Search'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Puzzle'));
@@ -286,6 +298,9 @@ void main() {
     await tester.tap(find.text('Puzzle'));
     await tester.pumpAndSettle();
     expect(find.text('Portal 2'), findsOneWidget);
+    expect(find.text('Portal'), findsOneWidget);
+    await tester.tap(find.text('Portal 2'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Add to wishlist'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Remove from wishlist'), findsOneWidget);
@@ -297,6 +312,58 @@ void main() {
     await tester.tap(find.text('Wishlist'));
     await tester.pumpAndSettle();
     expect(find.text('Portal 2'), findsOneWidget);
+  });
+
+  testWidgets('Browse and search the expanded catalog across screen sizes', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({'onboardingComplete': true});
+    final store = GameStore(await SharedPreferences.getInstance());
+    await tester.pumpWidget(GameVault(store: store, games: games));
+    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(games.first.name));
+    await tester.pumpAndSettle();
+    expect(find.text('Game details'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Control Ultimate Edition')).dy,
+      greaterThan(tester.getTopLeft(find.text('Hades')).dy),
+    );
+    tester.view.physicalSize = const Size(1366, 768);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Control Ultimate Edition')).dy,
+      tester.getTopLeft(find.text('Hades')).dy,
+    );
+    for (final game in games.skip(12)) {
+      await tester.enterText(find.byType(TextField), game.name);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(GameCard, game.name), findsOneWidget);
+    }
+    await tester.enterText(find.byType(TextField), 'subnautica');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 results'), findsOneWidget);
+    await tester.tap(find.text('Subnautica: Below Zero'));
+    await tester.pumpAndSettle();
+    expect(find.text('Subnautica: Below Zero'), findsOneWidget);
+    expect(store.preferences.getStringList('recentSearches'), ['subnautica']);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    for (final game in games.skip(12)) {
+      await tester.enterText(find.byType(TextField), game.name);
+      await tester.pumpAndSettle();
+      expect(find.text('1 result'), findsOneWidget, reason: game.name);
+    }
   });
 
   testWidgets('Explore, combine filters, view details and save a game', (

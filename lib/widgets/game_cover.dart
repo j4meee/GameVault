@@ -18,7 +18,7 @@ class GameCover extends StatelessWidget {
           Image.asset(
             'assets/covers/${game.steamId}_$image.jpg',
             fit: BoxFit.cover,
-            alignment: showTitle ? Alignment.topCenter : Alignment.center,
+            alignment: showTitle ? Alignment(0, game.coverY) : Alignment.center,
             excludeFromSemantics: true,
           ),
           if (!showTitle)
@@ -63,7 +63,7 @@ class GameCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             game.name,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: compact ? 14 : 16,

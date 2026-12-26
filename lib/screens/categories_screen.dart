@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/game.dart';
 import '../widgets/game_cover.dart';
+import '../widgets/game_row.dart';
 
 class CategoriesScreen extends StatelessWidget {
   final List<Game> games;
@@ -35,6 +36,31 @@ class CategoriesScreen extends StatelessWidget {
     );
   }
 
+  Future<void> chooseGame(BuildContext context, String genre) async {
+    final choice = await showModalBottomSheet<Game>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          children: [
+            Text(genre, style: Theme.of(sheet).textTheme.titleLarge),
+            for (final game in games)
+              if (game.genre == genre)
+                GameRow(
+                  game: game,
+                  subtitle: game.platforms.join(', '),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pop(sheet, game),
+                ),
+          ],
+        ),
+      ),
+    );
+    if (choice != null && context.mounted) onOpen(choice);
+  }
+
   Widget category(BuildContext context, Game game) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -43,7 +69,7 @@ class CategoriesScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => onOpen(game),
+          onTap: () => chooseGame(context, game.genre),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(10, 9, 16, 9),
             child: Row(

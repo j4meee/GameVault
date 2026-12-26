@@ -50,10 +50,11 @@ class _MainScreenState extends State<MainScreen> {
     setState(() => tab = index);
   }
 
-  void openSearch() {
+  void openSearch([String query = '']) {
     openPage(
       'Search',
       SearchScreen(
+        initialQuery: query,
         games: widget.games,
         store: widget.store,
         onOpen: openGame,
@@ -231,7 +232,10 @@ class _MainScreenState extends State<MainScreen> {
               : tab == 3
               ? 'My library'
               : labels[tab],
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: tab == 0 ? 24 : 28,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
           if (tab == 4)
@@ -299,7 +303,11 @@ class _MainScreenState extends State<MainScreen> {
                   onOpen: openGame,
                 )
               : tab == 1
-              ? ExploreScreen(games: games, onOpen: openGame)
+              ? ExploreScreen(
+                  games: games,
+                  onOpen: openGame,
+                  onSearch: openSearch,
+                )
               : tab == 2
               ? WishlistScreen(
                   games: savedGames,
@@ -340,6 +348,8 @@ class _MainScreenState extends State<MainScreen> {
   Widget navigationBar(int index) {
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
+      selectedFontSize: 12,
+      unselectedFontSize: 12,
       currentIndex: index,
       onTap: changeTab,
       items: [

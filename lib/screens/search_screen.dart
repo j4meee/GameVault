@@ -7,6 +7,7 @@ import '../widgets/game_row.dart';
 class SearchScreen extends StatefulWidget {
   final List<Game> games;
   final GameStore store;
+  final String initialQuery;
   final ValueChanged<Game> onOpen;
   final ValueChanged<String> onGenre;
   final VoidCallback onExplore;
@@ -15,6 +16,7 @@ class SearchScreen extends StatefulWidget {
     super.key,
     required this.games,
     required this.store,
+    required this.initialQuery,
     required this.onOpen,
     required this.onGenre,
     required this.onExplore,
@@ -27,7 +29,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   static const heading = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
   static const muted = Color(0xffa6abbd);
-  final search = TextEditingController();
+  late final search = TextEditingController(text: widget.initialQuery);
   String get query => search.text.trim();
 
   @override

@@ -96,5 +96,307 @@
       "Xbox",
       "Switch"
     ]
+  },
+  {
+    "steamId": 1332010,
+    "coverY": 0.0,
+    "name": "Stray",
+    "genre": "Adventure",
+    "year": 2022,
+    "hours": 5,
+    "status": "",
+    "description": "Guide a lost cat through a city of robots. Leap across rooftops, slip through alleys and work with a small drone to find a way home.",
+    "positive": 97,
+    "color": "F19D50",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 367520,
+    "name": "Hollow Knight",
+    "genre": "Action",
+    "year": 2017,
+    "hours": 27,
+    "status": "",
+    "description": "Descend into Hallownest, a ruined kingdom beneath a quiet town. Master new skills to reach hidden paths and duel its guardians.",
+    "positive": 97,
+    "color": "B2C2FF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 220,
+    "name": "Half-Life 2",
+    "genre": "Sci-fi",
+    "year": 2004,
+    "hours": 13,
+    "status": "",
+    "description": "Join the resistance in City 17 as Gordon Freeman. Turn everyday objects into weapons with the gravity gun as you fight the Combine.",
+    "positive": 97,
+    "color": "EF803C",
+    "platforms": [
+      "PC",
+      "Xbox"
+    ]
+  },
+  {
+    "steamId": 848450,
+    "name": "Subnautica: Below Zero",
+    "genre": "Survival",
+    "year": 2021,
+    "hours": 20,
+    "status": "",
+    "description": "Explore the frozen seas of planet 4546B in search of clues about your sister. Build a shelter and pilot a modular submarine beneath the ice.",
+    "positive": 89,
+    "color": "65CCFF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 1222680,
+    "name": "Need for Speed Heat",
+    "genre": "Racing",
+    "year": 2019,
+    "hours": 14,
+    "status": "",
+    "description": "Win sanctioned races by day to fund your garage. At night, take on street races and dodge police patrols across Palm City.",
+    "positive": 85,
+    "color": "EE73BB",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox"
+    ]
+  },
+  {
+    "steamId": 400,
+    "coverY": 1.0,
+    "name": "Portal",
+    "genre": "Puzzle",
+    "year": 2007,
+    "hours": 3,
+    "status": "",
+    "description": "Create linked doorways to move through the test chambers of Aperture Science. Use gravity and momentum to reach each exit.",
+    "positive": 98,
+    "color": "FFA467",
+    "platforms": [
+      "PC",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 413150,
+    "name": "Stardew Valley",
+    "genre": "Farming",
+    "year": 2016,
+    "hours": 53,
+    "status": "",
+    "description": "Bring an overgrown farm back to life in Pelican Town. Plan crops around the seasons, raise animals and get to know your neighbors.",
+    "positive": 98,
+    "color": "85DB77",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 105600,
+    "coverY": 1,
+    "name": "Terraria",
+    "genre": "Sandbox",
+    "year": 2011,
+    "hours": 52,
+    "status": "",
+    "description": "Dig into a world of caverns and floating islands. Build a base, craft equipment and challenge bosses to change the world around you.",
+    "positive": 97,
+    "color": "69CEAF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 504230,
+    "name": "Celeste",
+    "genre": "Platformer",
+    "year": 2018,
+    "hours": 8,
+    "status": "",
+    "description": "Guide Madeline up Celeste Mountain. Combine jumps, climbs and midair dashes to cross each room and uncover hidden paths.",
+    "positive": 97,
+    "color": "EF8FB7",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 289070,
+    "name": "Sid Meier’s Civilization VI",
+    "genre": "Strategy",
+    "year": 2016,
+    "hours": 24,
+    "status": "",
+    "description": "Found cities, plan districts and negotiate with rival leaders. Pursue a victory through science, culture, religion or conquest.",
+    "positive": 85,
+    "color": "E5BF7C",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 292030,
+    "coverY": 0,
+    "name": "The Witcher 3: Wild Hunt",
+    "genre": "RPG",
+    "year": 2015,
+    "hours": 52,
+    "status": "",
+    "description": "Track Ciri across a war-torn continent as Geralt of Rivia. Investigate monster contracts and make choices that shape the people you meet.",
+    "positive": 96,
+    "color": "E5DCD7",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 782330,
+    "name": "DOOM Eternal",
+    "genre": "Shooter",
+    "year": 2020,
+    "hours": 14,
+    "status": "",
+    "description": "Fight through a demon invasion as the Doom Slayer. Switch weapons and use close-range attacks to keep your health, armor and ammunition stocked.",
+    "positive": 91,
+    "color": "FF7B48",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 883710,
+    "coverY": 0,
+    "name": "Resident Evil 2",
+    "genre": "Horror",
+    "year": 2019,
+    "hours": 9,
+    "status": "",
+    "description": "Guide Leon or Claire through a zombie outbreak in Raccoon City. Search the police station for clues and decide when to spend your scarce ammunition.",
+    "positive": 96,
+    "color": "ED617D",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch (cloud)"
+    ]
+  },
+  {
+    "steamId": 1364780,
+    "coverY": 0.6,
+    "name": "Street Fighter 6",
+    "genre": "Fighting",
+    "year": 2023,
+    "hours": 17,
+    "status": "",
+    "description": "Learn a fighter’s moves in the training room, challenge rivals online or create a custom fighter and study with masters in World Tour.",
+    "positive": 83,
+    "color": "B597FF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox"
+    ]
+  },
+  {
+    "steamId": 227300,
+    "name": "Euro Truck Simulator 2",
+    "genre": "Simulation",
+    "year": 2012,
+    "hours": 46,
+    "status": "",
+    "description": "Haul freight between European cities. Choose routes, manage fuel stops and grow from a hired driver into the owner of a trucking company.",
+    "positive": 97,
+    "color": "F6CF64",
+    "platforms": [
+      "PC"
+    ]
+  },
+  {
+    "steamId": 646570,
+    "coverY": 0,
+    "name": "Slay the Spire",
+    "genre": "Card game",
+    "year": 2019,
+    "hours": 12,
+    "status": "",
+    "description": "Build a deck as you climb a tower. Read enemy intentions and combine cards with relics to survive each turn.",
+    "positive": 97,
+    "color": "FF9968",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
+  },
+  {
+    "steamId": 1222140,
+    "name": "Detroit: Become Human",
+    "genre": "Narrative",
+    "year": 2020,
+    "hours": 12,
+    "status": "",
+    "description": "Follow three androids through a divided Detroit. Decisions in investigations, escapes and protests change how their stories intersect.",
+    "positive": 95,
+    "color": "86BCFF",
+    "platforms": [
+      "PC",
+      "PS5"
+    ]
+  },
+  {
+    "steamId": 1817230,
+    "name": "Hi-Fi RUSH",
+    "genre": "Rhythm",
+    "year": 2023,
+    "hours": 11,
+    "status": "",
+    "description": "Fight a robotics company as Chai, a musician with a mechanical arm. Time attacks and dodges to the beat as the factory moves around you.",
+    "positive": 97,
+    "color": "48DED9",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox"
+    ]
   }
 ]

@@ -1,11 +1,11 @@
 {
-    "name": "game_vault",
-    "short_name": "game_vault",
+    "name": "GameVault",
+    "short_name": "GameVault",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0D0F14",
+    "theme_color": "#0D0F14",
+    "description": "Discover games, compare titles and track your personal game collection.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

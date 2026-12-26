@@ -6,7 +6,13 @@ import '../widgets/game_cover.dart';
 class ExploreScreen extends StatefulWidget {
   final List<Game> games;
   final ValueChanged<Game> onOpen;
-  const ExploreScreen({super.key, required this.games, required this.onOpen});
+  final ValueChanged<String> onSearch;
+  const ExploreScreen({
+    super.key,
+    required this.games,
+    required this.onOpen,
+    required this.onSearch,
+  });
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
 }
@@ -42,14 +48,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
           decoration: InputDecoration(
             filled: true,
             hintText: 'Search games',
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: IconButton(
+              tooltip: 'Search',
+              onPressed: () => widget.onSearch(query),
+              icon: const Icon(Icons.search),
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide.none,
             ),
             suffixIcon: PopupMenuButton<String>(
               tooltip: 'Filter genre',
-              icon: const Icon(Icons.tune, color: Color(0xffac92ff)),
+              icon: Icon(
+                Icons.tune,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               onSelected: (s) => setState(() => genre = s),
               itemBuilder: (_) => [
                 for (final g in {
@@ -69,8 +82,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
             for (final p in ['All', 'PC', 'PS5', 'Xbox', 'Switch'])
               ChoiceChip(
                 showCheckmark: false,
+                shape: const StadiumBorder(),
+                side: BorderSide.none,
+                backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
                 visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
                 label: Text(
                   p,
                   style: TextStyle(
@@ -110,7 +126,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ],
         LayoutBuilder(
           builder: (context, size) {
-            final columns = size.maxWidth >= 500 ? 3 : 2;
+            final columns = size.maxWidth >= 500
+                ? 3
+                : size.maxWidth >= 250
+                ? 2
+                : 1;
             final width = (size.maxWidth - (columns - 1) * 14) / columns;
             return Wrap(
               spacing: 14,
