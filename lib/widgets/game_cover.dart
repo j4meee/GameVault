@@ -4,56 +4,96 @@ import '../models/game.dart';
 
 class GameCover extends StatelessWidget {
   final Game game;
-  const GameCover(this.game, {super.key});
+  final bool showTitle;
+  const GameCover(this.game, {super.key, this.showTitle = true});
+
   @override
   Widget build(BuildContext context) {
+    final image = showTitle ? 'library_600x900' : 'library_hero';
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: AspectRatio(
-        aspectRatio: 1.25,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(game.color), const Color(0xFF291637)],
+      borderRadius: BorderRadius.circular(14),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            'assets/covers/${game.steamId}_$image.jpg',
+            fit: BoxFit.cover,
+            alignment: showTitle ? Alignment.topCenter : Alignment.center,
+            excludeFromSemantics: true,
+          ),
+          if (!showTitle)
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Color(0xe6090b19)],
+                  stops: [.25, 1],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class GameCard extends StatelessWidget {
+  final Game game;
+  final VoidCallback onOpen;
+  final bool compact;
+  const GameCard(
+    this.game, {
+    super.key,
+    required this.onOpen,
+    this.compact = false,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onOpen,
+      borderRadius: BorderRadius.circular(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: compact ? 0.78 : .92,
+            child: GameCover(game),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            game.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: compact ? 14 : 16,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          child: Stack(
-            alignment: Alignment.center,
+          const SizedBox(height: 4),
+          Row(
             children: [
-              const FractionallySizedBox(
-                heightFactor: 0.76,
-                widthFactor: 1,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Color(0x88FFF4D5),
+              if (!compact)
+                Expanded(
+                  child: Text(
+                    game.genre,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
+              const Icon(
+                Icons.star_rounded,
+                size: 17,
+                color: Color(0xffffd377),
               ),
-              for (int i = 0; i < 8; i++)
-                Align(
-                  alignment: Alignment(0, -0.18 + i * .16),
-                  child: Container(
-                    height: 1 + i * .8,
-                    color: const Color(0x99221835),
-                  ),
-                ),
-              Align(
-                alignment: const Alignment(0, 0.65),
-                child: Text(
-                  game.name.toUpperCase(),
-                  style: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w900,
-                    shadows: [Shadow(blurRadius: 8, color: Colors.black)],
-                  ),
-                ),
-              ),
+              const SizedBox(width: 3),
+              Text(game.rating, style: const TextStyle(fontSize: 13)),
             ],
           ),
-        ),
+        ],
       ),
     );
   }

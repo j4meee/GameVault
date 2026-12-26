@@ -1,38 +1,100 @@
 [
   {
-    "name": "Solar Drift",
+    "steamId": 1659420,
+    "name": "Uncharted: Legacy of Thieves Collection",
     "genre": "Adventure",
-    "rating": 4.9,
-    "color": "FFAC67"
+    "year": 2022,
+    "hours": 21,
+    "status": "Playing",
+    "description": "Hunt for pirate treasure with Nathan Drake, then join Chloe Frazer in India on the trail of the Tusk of Ganesh.",
+    "positive": 89,
+    "color": "FFAC67",
+    "platforms": [
+      "PC",
+      "PS5"
+    ]
   },
   {
-    "name": "Ronin Ash",
+    "steamId": 1145360,
+    "name": "Hades",
     "genre": "Action",
-    "rating": 4.8,
-    "color": "FF665C"
+    "year": 2020,
+    "hours": 24,
+    "status": "Planned",
+    "description": "Fight your way out of the Underworld as Zagreus. Each escape attempt brings new blessings from Olympus and new stories back home.",
+    "positive": 98,
+    "color": "FF665C",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
   },
   {
-    "name": "Deep Signal",
+    "steamId": 870780,
+    "name": "Control Ultimate Edition",
     "genre": "Sci-fi",
-    "rating": 4.6,
-    "color": "6BD3FF"
+    "year": 2020,
+    "hours": 13,
+    "status": "Completed",
+    "description": "Explore a shifting government building as Jesse Faden. Use telekinesis and a transforming weapon to fight the Hiss.",
+    "positive": 88,
+    "color": "6BD3FF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch (cloud)"
+    ]
   },
   {
-    "name": "Frostline",
+    "steamId": 264710,
+    "name": "Subnautica",
     "genre": "Survival",
-    "rating": 4.7,
-    "color": "B7CCED"
+    "year": 2018,
+    "hours": 30,
+    "status": "",
+    "description": "Dive into an alien ocean after a crash landing. Build a base, upgrade your diving gear and uncover what happened beneath the waves.",
+    "positive": 96,
+    "color": "B7CCED",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox",
+      "Switch"
+    ]
   },
   {
-    "name": "Neon Apex",
+    "steamId": 1551360,
+    "name": "Forza Horizon 5",
     "genre": "Racing",
-    "rating": 4.5,
-    "color": "EA8BFF"
+    "year": 2021,
+    "hours": 21,
+    "status": "Playing",
+    "description": "Drive across Mexico, from coastal roads to a volcanic peak. Enter races, tune your cars or explore with friends.",
+    "positive": 88,
+    "color": "EA8BFF",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox"
+    ]
   },
   {
-    "name": "Wildwood",
+    "steamId": 620,
+    "name": "Portal 2",
     "genre": "Puzzle",
-    "rating": 4.8,
-    "color": "C1E695"
+    "year": 2011,
+    "hours": 9,
+    "status": "Completed",
+    "description": "Link rooms with portals and use momentum to solve puzzles at Aperture Science. A separate co-op campaign pairs two robots for new challenges.",
+    "positive": 98,
+    "color": "C1E695",
+    "platforms": [
+      "PC",
+      "Xbox",
+      "Switch"
+    ]
   }
 ]
